@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nth Impact Solutions","url":"https://nthimpactsolutions.com/","logo":"https://nthimpactsolutions.com/logo.png","email":"info@nthimpactsolutions.com"}</script>
   <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
       <a href="#about">About</a>
       <a href="#careers">Careers</a>
       <a class="button" href="#contact">Contact us</a>
+      <a class="button hire-cta" href="mailto:hr@nthimpactsolutions.com?subject=Talent%20request" data-hire>Hire talent</a>
     </nav>
   </header>
 
@@ -51,7 +52,8 @@
         <h1>Expert engineers. Systems that ship. Answered in real time.</h1>
         <p>We embed senior technologists into your stack, build the software you need, and unblock production incidents when they hit. No vendor theater.</p>
         <div class="actions">
-          <a class="button light" href="mailto:info@nthimpactsolutions.com?subject=Inquiry%20from%20Website">Request engagement</a>
+          <a class="button light" href="mailto:hr@nthimpactsolutions.com?subject=Talent%20request" data-hire>Hire talent</a>
+          <a class="button outline" href="mailto:info@nthimpactsolutions.com?subject=Inquiry%20from%20Website">Request engagement</a>
           <a class="text-link" href="mailto:info@nthimpactsolutions.com?subject=Schedule%20a%20call">Schedule a call</a>
           <a class="text-link" href="#services">View services</a>
         </div>
@@ -85,7 +87,7 @@
         <article class="panel open">
           <h3><button type="button" aria-expanded="true" aria-controls="p1">Staffing &amp; talent</button></h3>
           <div class="panel-body" id="p1"><div>
-            <p>Senior engineers embedded into your team — contract, contract-to-hire, or permanent.</p>
+            <div><p>Senior engineers embedded into your team — contract, contract-to-hire, or permanent.</p><a class="button light" href="mailto:hr@nthimpactsolutions.com?subject=Talent%20request" data-hire>Hire talent</a></div>
             <ul><li>Backend &amp; platform engineers</li><li>DevOps / SRE / cloud</li><li>Data &amp; ML engineers</li><li>SOC analysts (security operations)</li><li>Technical program managers</li></ul>
           </div></div>
         </article>
@@ -319,7 +321,49 @@
     </div>
     <p class="mail-note">Using another email service? Copy the address and paste it into a new message.</p>
   </dialog>
-  <script src="script.js" defer></script>
+
+  <!-- HIRE TALENT: request form, delivered to hr@nthimpactsolutions.com (see script.js) -->
+  <dialog class="mail hire" id="hire" aria-labelledby="hire-title">
+    <button type="button" class="mail-close" id="hire-close" aria-label="Close">&times;</button>
+    <h2 id="hire-title">Hire talent</h2>
+    <form id="hire-form">
+      <p class="hire-intro">Tell us who you need and we'll get back to you about candidates.</p>
+      <fieldset>
+        <legend>The role</legend>
+        <label><span>Job title</span><input name="Job title" required maxlength="120" placeholder="For example, SOC analyst"></label>
+        <label><span>How many people?</span><input name="Number of people" type="number" min="1" max="999" value="1" required></label>
+        <label class=wide><span>Must-have skills and responsibilities</span><textarea name="Skills and responsibilities" rows="4" required maxlength="4000"></textarea></label>
+        <label><span>Experience level</span><select name="Experience level" required><option value="">Choose one</option><option>Junior (0–2 years)</option><option>Mid-level (3–5 years)</option><option>Senior (6–9 years)</option><option>Lead or principal (10+ years)</option></select></label>
+        <label><span>Employment type</span><select name="Employment type" required><option value="">Choose one</option><option>Contract</option><option>Contract-to-hire</option><option>Permanent</option><option>Not sure yet</option></select></label>
+        <label><span>Work setting</span><select name="Work setting" required><option value="">Choose one</option><option>Remote</option><option>Hybrid</option><option>On site</option></select></label>
+        <label><span>Job location <i>(optional)</i></span><input name="Job location" maxlength="120" placeholder="City and state"></label>
+        <label><span>Start date</span><select name="Start date" required><option value="">Choose one</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>In 1–3 months</option><option>Flexible</option></select></label>
+        <label><span>Contract length <i>(optional)</i></span><input name="Contract length" maxlength="80" placeholder="For example, 6 months"></label>
+        <label class=wide><span>Pay rate or budget <i>(optional)</i></span><input name="Pay rate or budget" maxlength="120" placeholder="For example, $70–80 per hour"></label>
+        <label class=wide><span>Anything else we should know? <i>(optional)</i></span><textarea name="Notes" rows="2" maxlength="2000"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>Your contact details</legend>
+        <div class="wide choice" role="radiogroup" aria-label="You are a"><label><input type="radio" name="Requested by" value="Client" required checked> Client hiring for our team</label><label><input type="radio" name="Requested by" value="Vendor"> Vendor or staffing partner</label></div>
+        <label><span>Full name</span><input name="Contact name" required maxlength="120" autocomplete="name"></label>
+        <label><span>Company</span><input name="Company" required maxlength="160" autocomplete="organization"></label>
+        <label><span>Work email</span><input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label><span>Phone <i>(optional)</i></span><input name="Phone" type="tel" maxlength="40" autocomplete="tel"></label>
+      </fieldset>
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="hire-error" id="hire-error" role="alert" hidden>
+        <p>We couldn't send your request. Everything you typed is still here. Try again, or send it by email.</p>
+        <a id="hire-mail" href="mailto:hr@nthimpactsolutions.com?subject=Talent%20request">Send it by email instead</a>
+      </div>
+      <button class="button" id="hire-send" type="submit">Send request</button>
+      <p class="mail-note">Goes to our hiring team through FormSubmit, a form delivery service. Please leave out passwords and sensitive personal information.</p>
+    </form>
+    <div id="hire-done" role="status" tabindex="-1" hidden>
+      <p class="large">Request sent. We'll reply to <b id="hire-reply"></b>.</p>
+      <button class="button" id="hire-again" type="button">Request another role</button>
+    </div>
+  </dialog>
+  <script src="script.js?v=2" defer></script>
   <script src="scenes.js" type="module" onerror="document.documentElement.classList.add('no-3d')"></script>
 </body>
 </html>

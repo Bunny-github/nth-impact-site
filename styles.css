@@ -120,6 +120,35 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 @media (max-width: 480px) { .mail { padding: 26px 20px; } .mail-address { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 10px 10px; } .mail-address span { padding-left: 4px; } }
 
+/* Hire talent form */
+.button.outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.button.outline:hover { background: #fff; color: var(--ink); }
+.site-header .hire-cta { background: #fff; color: var(--ink); margin-left: calc(-1 * clamp(4px, 1vw, 18px)); }
+.site-header .hire-cta:hover { background: var(--cold); color: #fff; }
+.panel-body .button { margin-top: 24px; }
+.hire { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.hire fieldset { border: 0; border-top: 1px solid var(--line); margin-top: 26px; padding-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; min-width: 0; }
+.hire legend { float: left; grid-column: 1 / -1; width: 100%; font-size: 1.2rem; font-weight: 600; }
+.hire .wide { grid-column: 1 / -1; }
+.hire-intro { margin-top: 12px; color: var(--slate); }
+.hire label > span { display: block; font-weight: 500; font-size: .95rem; margin-bottom: 7px; }
+.hire label i { font-style: normal; font-weight: 400; color: var(--slate); }
+.hire input:not([type="radio"]), .hire select, .hire textarea { width: 100%; font: 400 1rem/1.4 "Mona Sans", sans-serif; color: var(--ink); background: var(--ice); border: 1px solid #8a93b5; border-radius: 2px; padding: 11px 12px; min-height: 46px; }
+.hire textarea { resize: vertical; display: block; }
+.hire ::placeholder { color: #626b8e; opacity: 1; }
+.hire :is(input, select, textarea):focus { outline: 2px solid var(--cold); outline-offset: 0; border-color: var(--cold); }
+.hire .choice { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.hire .choice label { display: flex; align-items: center; gap: 9px; min-height: 32px; cursor: pointer; }
+.hire .choice input { width: 18px; height: 18px; accent-color: var(--cold); }
+.hire .trap { position: absolute; left: -9999px; width: 1px !important; }
+.hire form > .button, #hire-again { border: 0; font: 500 1.0625rem "Mona Sans", sans-serif; margin: 26px 0 14px; cursor: pointer; }
+.hire .button:disabled { background: var(--slate); cursor: default; }
+.hire-error { margin-top: 24px; padding: 16px 18px; background: #fff0eb; border: 1px solid #c93b1d; }
+.hire-error a { display: inline-block; margin-top: 8px; font-weight: 600; }
+#hire-done { padding-top: 18px; }
+#hire-done:focus { outline: none; }
+@media (max-width: 600px) { .hire { padding: 26px 20px; } .hire fieldset { grid-template-columns: 1fr; } }
+
 /* Data centers */
 .dc { background: var(--ink); color: #fff; padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 7vw, 120px); align-items: center; }
 .dc h2 { font-size: clamp(2rem, 3.6vw, 3.3rem); }
@@ -235,8 +264,8 @@ footer a { text-decoration: none; }
 footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 @media (min-width: 1200px) { .hall-control { bottom: auto; top: clamp(28px, 4vw, 56px); } }
-@media (min-width: 1200px) and (max-width: 1420px) { .hero-copy p { max-width: 27ch; } .hero .actions { max-width: 25rem; } }
-@media (min-width: 1200px) { .hero-copy { padding-top: 18px; } }
+@media (min-width: 1200px) and (max-width: 1420px) { .hero-copy p { max-width: 27ch; } .hero .actions { max-width: 27rem; } }
+@media (min-width: 1200px) { .hero-copy { padding-top: 18px; } .hero .actions { max-width: 27rem; } }
 @media (max-width: 999px) { .footer-logo { margin-right: 50%; } }
 @media (max-width: 1199px) { .no-3d #hall { -webkit-mask: linear-gradient(transparent, #000 25%, #000 85%, transparent); mask: linear-gradient(transparent, #000 25%, #000 85%, transparent); } }
 @media (max-width: 1199px) {
