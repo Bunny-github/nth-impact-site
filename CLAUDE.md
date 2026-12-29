@@ -5,7 +5,7 @@ Plain HTML, CSS and JavaScript. No build step. GitHub Pages publishes the root o
 - `index.html`: all page text, one commented block per section
 - `styles.css`: design; colors are the variables in `:root`
 - `script.js`: clock, mobile menu, service panels, Live IT problem picker, email window (every `mailto:` link opens it)
-- `scenes.js`: the two 3D scenes (data hall, open rack), built with three.js in `vendor/three.js`
+- `scenes.js`: the two 3D scenes (data hall, open rack), built with three.js in `three.js`
 - `favicon.svg`, `favicon.ico`: the N from the company logo (browser tabs); `apple-touch-icon.png`: NTH (phone home screens)
 - `hall-still.jpg`: picture shown when a browser cannot display 3D
 - `logo.svg` / `logo.png`: company logo for light backgrounds; `logo-light.svg` for dark; `logo-mark-light.svg` without the small text (menu bar). Never redraw or recolor these.
@@ -20,3 +20,4 @@ When editing:
 - Check desktop and phone widths (390px).
 - This repository is public: never add passwords, keys or private client details.
 - Never invent clients, statistics or testimonials. Ask for the real ones.
+- Google, AWS, Meta, Microsoft and NVIDIA are companies where candidates were placed through vendors. Never describe them as direct clients.
