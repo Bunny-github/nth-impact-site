@@ -71,66 +71,95 @@ if (mail.showModal) {
 }
 
 /* ---------- Hire talent form ----------
-   FormSubmit turns each request into an email to the address below. The first
-   request after setup, or after changing the address, must be confirmed from
-   an activation email sent there. */
+   FormSubmit checks for robots, emails the request to the address below and a
+   copy to the requester, then sends the visitor back here. The copy only works
+   with a normal form post and the robot check on, so don't switch to fetch(). */
 const HIRE_EMAIL = 'hr@nthimpactsolutions.com';
 const hire = document.getElementById('hire');
 const hireForm = document.getElementById('hire-form');
 const hirePart = (id) => document.getElementById(`hire-${id}`);
+// What was typed is kept in this browser tab, so it survives a failed attempt
+const draft = {
+  save(entries) { try { sessionStorage.setItem('hire', JSON.stringify(entries)); } catch { /* not available */ } },
+  load() { try { return JSON.parse(sessionStorage.getItem('hire')) || []; } catch { return []; } },
+};
 if (hire.showModal) {
   const showForm = (sent) => { hireForm.hidden = sent; hirePart('done').hidden = !sent; };
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-hire]')) return;
-    e.preventDefault();
-    showForm(false);
-    hirePart('error').hidden = true;
-    hire.showModal();
-    hire.scrollTop = 0;
-  });
-  hirePart('close').addEventListener('click', () => hire.close());
-  hirePart('again').addEventListener('click', () => { showForm(false); hire.scrollTop = 0; hireForm.elements['Job title'].focus(); });
-
-  hireForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const collect = () => {
     const data = {};
     for (const [k, raw] of new FormData(hireForm)) {
       const v = raw.trim();
       if (data[k]) data[k] += `; ${v}`; // several visa types can be ticked
       else if (v || k === '_honey') data[k] = v;
     }
-    const subject = `Talent request: ${data['Job title']} (${data.Company})`;
-    const send = hirePart('send');
-    send.disabled = true;
-    send.textContent = 'Sending…';
-    hirePart('error').hidden = true;
-    let sent = false;
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${HIRE_EMAIL}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: subject, _template: 'table' }),
-        signal: AbortSignal.timeout(20000),
-      });
-      const answer = await response.json();
-      sent = response.ok && String(answer.success) === 'true';
-    } catch { /* shown below */ }
-    send.disabled = false;
-    send.textContent = 'Send request';
-    if (sent) {
-      hirePart('reply').textContent = data.email;
-      // Keep the contact details in case they request another role
-      const keep = ['Contact name', 'Company', 'email', 'Phone', 'Requested by'];
-      hireForm.reset();
-      keep.forEach((k) => { hireForm.elements[k].value = data[k] || ''; });
-      showForm(true);
-      hire.scrollTop = 0;
-      hirePart('done').focus();
-    } else {
-      const body = Object.entries(data).filter(([k]) => k !== '_honey').map(([k, v]) => `${k === 'email' ? 'Email' : k}: ${v}`).join('\n');
-      hirePart('mail').href = `mailto:${HIRE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      hirePart('error').hidden = false;
-      hirePart('error').scrollIntoView({ block: 'center' });
-    }
+    return data;
+  };
+  const refill = (entries) => {
+    if (!entries.length) return;
+    if (entries.some(([k]) => k === 'Visa type')) hireForm.querySelectorAll('[name="Visa type"]').forEach((box) => { box.checked = false; });
+    entries.forEach(([k, v]) => hireForm.querySelectorAll(`[name="${k}"]`).forEach((field) => {
+      if (field.type === 'checkbox' || field.type === 'radio') { if (field.value === v) field.checked = true; } else field.value = v;
+    }));
+  };
+  const subjectOf = (data) => `Talent request: ${data['Job title'] || 'new role'}${data.Company ? ` (${data.Company})` : ''}`;
+  refill(draft.load());
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-hire]')) return;
+    e.preventDefault();
+    showForm(false);
+    hire.showModal();
+    hire.scrollTop = 0;
   });
+  hirePart('close').addEventListener('click', () => hire.close());
+  hirePart('again').addEventListener('click', () => { showForm(false); hire.scrollTop = 0; hireForm.elements['Job title'].focus(); });
+
+  hireForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = collect();
+    draft.save([...new FormData(hireForm)]);
+    const post = document.createElement('form');
+    post.method = 'POST';
+    post.action = `https://formsubmit.co/${HIRE_EMAIL}`;
+    post.hidden = true;
+    const fields = {
+      ...data,
+      _subject: subjectOf(data),
+      _template: 'table',
+      _next: `${location.origin}${location.pathname}?request=sent`,
+      _autoresponse: 'Thank you for your talent request to Nth Impact Solutions. A copy of your request is below. Our hiring team will reply to this email address.',
+    };
+    Object.entries(fields).forEach(([name, value]) => {
+      const input = document.createElement('textarea');
+      input.name = name;
+      input.value = value;
+      post.append(input);
+    });
+    document.body.append(post);
+    hirePart('send').disabled = true;
+    hirePart('send').textContent = 'Opening the robot check…';
+    post.submit();
+  });
+  // Coming back with the Back button: make the form usable again
+  addEventListener('pageshow', () => { hirePart('send').disabled = false; hirePart('send').textContent = 'Send request'; });
+
+  hirePart('mail').addEventListener('click', (e) => {
+    const data = collect();
+    const body = Object.entries(data).filter(([k]) => k !== '_honey').map(([k, v]) => `${k === 'email' ? 'Email' : k}: ${v}`).join('\n');
+    e.currentTarget.href = `mailto:${HIRE_EMAIL}?subject=${encodeURIComponent(subjectOf(data))}&body=${encodeURIComponent(body)}`;
+  });
+
+  // Back from FormSubmit after a successful request
+  if (new URLSearchParams(location.search).get('request') === 'sent') {
+    history.replaceState(null, '', location.pathname);
+    const keep = draft.load().filter(([k]) => ['Contact name', 'Company', 'email', 'Phone', 'Requested by'].includes(k));
+    const email = keep.find(([k]) => k === 'email');
+    if (email) hirePart('reply').textContent = email[1];
+    hireForm.reset();
+    refill(keep); // in case they request another role
+    draft.save(keep);
+    showForm(true);
+    hire.showModal();
+    hirePart('done').focus();
+  }
 }

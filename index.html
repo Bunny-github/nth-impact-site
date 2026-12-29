@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nth Impact Solutions","url":"https://nthimpactsolutions.com/","logo":"https://nthimpactsolutions.com/logo.png","email":"info@nthimpactsolutions.com"}</script>
   <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -352,19 +352,17 @@
         <label><span>Phone <i>(optional)</i></span><input name="Phone" type="tel" maxlength="40" autocomplete="tel"></label>
       </fieldset>
       <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="hire-error" id="hire-error" role="alert" hidden>
-        <p>We couldn't send your request. Everything you typed is still here. Try again, or send it by email.</p>
-        <a id="hire-mail" href="mailto:hr@nthimpactsolutions.com?subject=Talent%20request">Send it by email instead</a>
-      </div>
       <button class="button" id="hire-send" type="submit">Send request</button>
-      <p class="mail-note">Goes to our hiring team through FormSubmit, a form delivery service. Please leave out passwords and sensitive personal information.</p>
+      <p class="mail-note">You'll confirm you're not a robot, then we'll email you a copy. Requests are delivered by FormSubmit, a form service. Please leave out passwords and sensitive personal information.</p>
+      <p class="mail-note">Trouble sending? <a id="hire-mail" href="mailto:hr@nthimpactsolutions.com?subject=Talent%20request">Send it by email instead</a></p>
     </form>
     <div id="hire-done" role="status" tabindex="-1" hidden>
-      <p class="large">Request sent. We'll reply to <b id="hire-reply"></b>.</p>
+      <p class="large">Request sent. We've emailed a copy to <b id="hire-reply">you</b>.</p>
+      <p class="mail-note">Can't find it? Check your spam folder.</p>
       <button class="button" id="hire-again" type="button">Request another role</button>
     </div>
   </dialog>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
   <script src="scenes.js" type="module" onerror="document.documentElement.classList.add('no-3d')"></script>
 </body>
 </html>

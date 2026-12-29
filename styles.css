@@ -145,9 +145,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 .hire .trap { position: absolute; left: -9999px; width: 1px !important; }
 .hire form > .button, #hire-again { border: 0; font: 500 1.0625rem "Mona Sans", sans-serif; margin: 26px 0 14px; cursor: pointer; }
 .hire .button:disabled { background: var(--slate); cursor: default; }
-.hire-error { margin-top: 24px; padding: 16px 18px; background: #fff0eb; border: 1px solid #c93b1d; }
-.hire-error a { display: inline-block; margin-top: 8px; font-weight: 600; }
 #hire-done { padding-top: 18px; }
+.hire .mail-note + .mail-note { margin-top: 10px; }
+.hire .mail-note a { font-weight: 600; }
 #hire-done:focus { outline: none; }
 @media (max-width: 600px) { .hire { padding: 26px 20px; } .hire fieldset, .hire .choice.visa { grid-template-columns: 1fr; } }
 
