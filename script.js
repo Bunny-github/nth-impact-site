@@ -93,7 +93,12 @@ if (hire.showModal) {
 
   hireForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries([...new FormData(hireForm)].map(([k, v]) => [k, v.trim()]).filter(([k, v]) => v || k === '_honey'));
+    const data = {};
+    for (const [k, raw] of new FormData(hireForm)) {
+      const v = raw.trim();
+      if (data[k]) data[k] += `; ${v}`; // several visa types can be ticked
+      else if (v || k === '_honey') data[k] = v;
+    }
     const subject = `Talent request: ${data['Job title']} (${data.Company})`;
     const send = hirePart('send');
     send.disabled = true;

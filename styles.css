@@ -131,15 +131,17 @@ p { max-width: 62ch; text-wrap: pretty; }
 .hire legend { float: left; grid-column: 1 / -1; width: 100%; font-size: 1.2rem; font-weight: 600; }
 .hire .wide { grid-column: 1 / -1; }
 .hire-intro { margin-top: 12px; color: var(--slate); }
-.hire label > span { display: block; font-weight: 500; font-size: .95rem; margin-bottom: 7px; }
-.hire label i { font-style: normal; font-weight: 400; color: var(--slate); }
-.hire input:not([type="radio"]), .hire select, .hire textarea { width: 100%; font: 400 1rem/1.4 "Mona Sans", sans-serif; color: var(--ink); background: var(--ice); border: 1px solid #8a93b5; border-radius: 2px; padding: 11px 12px; min-height: 46px; }
+.hire label > span, .hire .group-label { display: block; font-weight: 500; font-size: .95rem; margin-bottom: 7px; }
+.hire label i, .hire .group-label i { font-style: normal; font-weight: 400; color: var(--slate); }
+.hire input:not([type="radio"], [type="checkbox"]), .hire select, .hire textarea { width: 100%; font: 400 1rem/1.4 "Mona Sans", sans-serif; color: var(--ink); background: var(--ice); border: 1px solid #8a93b5; border-radius: 2px; padding: 11px 12px; min-height: 46px; }
 .hire textarea { resize: vertical; display: block; }
 .hire ::placeholder { color: #626b8e; opacity: 1; }
 .hire :is(input, select, textarea):focus { outline: 2px solid var(--cold); outline-offset: 0; border-color: var(--cold); }
 .hire .choice { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .hire .choice label { display: flex; align-items: center; gap: 9px; min-height: 32px; cursor: pointer; }
 .hire .choice input { width: 18px; height: 18px; accent-color: var(--cold); }
+.hire .choice.visa { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.hire .choice.visa input { flex: none; }
 .hire .trap { position: absolute; left: -9999px; width: 1px !important; }
 .hire form > .button, #hire-again { border: 0; font: 500 1.0625rem "Mona Sans", sans-serif; margin: 26px 0 14px; cursor: pointer; }
 .hire .button:disabled { background: var(--slate); cursor: default; }
@@ -147,7 +149,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .hire-error a { display: inline-block; margin-top: 8px; font-weight: 600; }
 #hire-done { padding-top: 18px; }
 #hire-done:focus { outline: none; }
-@media (max-width: 600px) { .hire { padding: 26px 20px; } .hire fieldset { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .hire { padding: 26px 20px; } .hire fieldset, .hire .choice.visa { grid-template-columns: 1fr; } }
 
 /* Data centers */
 .dc { background: var(--ink); color: #fff; padding: var(--gap) var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 7vw, 120px); align-items: center; }

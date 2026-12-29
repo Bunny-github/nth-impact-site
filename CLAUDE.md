@@ -23,3 +23,4 @@ When editing:
 - Google, AWS, Meta, Microsoft and NVIDIA are companies where candidates were placed through vendors. Never describe them as direct clients.
 - "Hire talent" form: fields are in `index.html`, delivery is in `script.js` (FormSubmit to hr@nthimpactsolutions.com). Never send a real test request without asking the owner.
 - After changing `styles.css` or `script.js`, raise the `?v=` number on both links in `index.html` so visitors don't get a saved old copy.
+- The form's visa choices say what the client can support or is legally required to ask. Do not add "H-1B only" or "citizens only" style options (8 U.S.C. 1324b).

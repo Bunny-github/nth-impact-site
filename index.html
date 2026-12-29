@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nth Impact Solutions","url":"https://nthimpactsolutions.com/","logo":"https://nthimpactsolutions.com/logo.png","email":"info@nthimpactsolutions.com"}</script>
   <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -339,6 +339,7 @@
         <label><span>Job location <i>(optional)</i></span><input name="Job location" maxlength="120" placeholder="City and state"></label>
         <label><span>Start date</span><select name="Start date" required><option value="">Choose one</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>In 1–3 months</option><option>Flexible</option></select></label>
         <label><span>Contract length <i>(optional)</i></span><input name="Contract length" maxlength="80" placeholder="For example, 6 months"></label>
+        <div class="wide" role="group" aria-labelledby="visa-label"><span class="group-label" id="visa-label">Visa type <i>(choose all that apply)</i></span><div class="choice visa"><label><input type="checkbox" name="Visa type" value="Any valid US work authorization" checked> Any valid US work authorization</label><label><input type="checkbox" name="Visa type" value="H-1B: we can sponsor or transfer"> H-1B: we can sponsor or transfer</label><label><input type="checkbox" name="Visa type" value="OPT or STEM OPT accepted"> OPT or STEM OPT accepted</label><label><input type="checkbox" name="Visa type" value="TN: we can support"> TN: we can support</label><label><input type="checkbox" name="Visa type" value="No visa sponsorship available"> No visa sponsorship available</label><label><input type="checkbox" name="Visa type" value="US citizenship required by law or government contract"> US citizenship required by law or government contract</label></div></div>
         <label class=wide><span>Pay rate or budget <i>(optional)</i></span><input name="Pay rate or budget" maxlength="120" placeholder="For example, $70–80 per hour"></label>
         <label class=wide><span>Anything else we should know? <i>(optional)</i></span><textarea name="Notes" rows="2" maxlength="2000"></textarea></label>
       </fieldset>
@@ -363,7 +364,7 @@
       <button class="button" id="hire-again" type="button">Request another role</button>
     </div>
   </dialog>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
   <script src="scenes.js" type="module" onerror="document.documentElement.classList.add('no-3d')"></script>
 </body>
 </html>
