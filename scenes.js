@@ -1,7 +1,7 @@
 /* The two 3D scenes: the data hall in the hero and the open rack in "Data centers".
-   Built with three.js (vendor/three.js). If a browser can't show 3D, the page
+   Built with three.js (three.js). If a browser can't show 3D, the page
    falls back to a still picture and everything else keeps working. */
-import * as T from './vendor/three.js';
+import * as T from './three.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
