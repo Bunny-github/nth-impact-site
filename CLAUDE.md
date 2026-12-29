@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step. GitHub Pages publishes the root o
 - `styles.css`: design; colors are the variables in `:root`
 - `script.js`: clock, mobile menu, service panels, Live IT problem picker, email window (every `mailto:` link opens it)
 - `scenes.js`: the two 3D scenes (data hall, open rack), built with three.js in `three.js`
-- `favicon.svg`, `favicon.ico`: the N from the company logo (browser tabs); `apple-touch-icon.png`: NTH (phone home screens)
+- `favicon.svg`, `favicon.ico`: the NTH letters from the company logo, thickened for small sizes (browser tabs); `apple-touch-icon.png`: full logo (phone home screens)
 - `hall-still.jpg`: picture shown when a browser cannot display 3D
 - `logo.svg` / `logo.png`: company logo for light backgrounds; `logo-light.svg` for dark; `logo-mark-light.svg` without the small text (menu bar). Never redraw or recolor these.
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: browser and phone icons
